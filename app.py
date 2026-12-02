@@ -33,11 +33,11 @@ PAGE = """
         <th>Email</th>
         <th>Course</th>
       </tr>
-      {% for name, email, course in students %}
+      {% for student in students %}
       <tr>
-        <td>{{ name }}</td>
-        <td>{{ email }}</td>
-        <td>{{ course }}</td>
+        <td>{{ student[0] }}</td>
+        <td>{{ student[1] }}</td>
+        <td>{{ student[2] }}</td>
       </tr>
       {% endfor %}
     </table>
@@ -93,6 +93,3 @@ def home():
         return redirect(url_for("home"))
 
     return render_template_string(PAGE, students=students)
-
-if __name__ == "__main__":
-    app.run(debug=True)
